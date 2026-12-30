@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -30,12 +30,12 @@ a:focus-visible,button:focus-visible{outline:3px solid #FFFFFF;outline-offset:4p
 
 <main data-ref="content" style="position: relative; z-index: 1; width: 100%; max-width: 1280px; display: flex; flex-wrap: wrap-reverse; align-items: center; justify-content: center; gap: 24px 32px">
 <div style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 26px">
-<h1 style="margin: 0; font-family: 'Dela Gothic One', 'Golos Text', sans-serif; font-weight: 400; font-size: clamp(36px, 5.5vw, 80px); line-height: 1.12; letter-spacing: -0.02em; text-wrap: balance">Устали от воздуханов?</h1>
-<a href="https://www.linkedin.com/in/mykhivanov/" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; min-height: 60px; padding: 0 30px; background: #FFCC00; color: #1C1719; border-radius: 6px; font-size: 20px; font-weight: 600; text-decoration: none">Записаться на звонок</a>
+<h1 style="margin: 0; font-family: 'Dela Gothic One', 'Golos Text', sans-serif; font-weight: 400; font-size: clamp(36px, 5.5vw, 80px); line-height: 1.12; letter-spacing: -0.02em; text-wrap: balance">Tired of bullshitters?</h1>
+<a href="https://www.linkedin.com/in/mykhivanov/" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; min-height: 60px; padding: 0 30px; background: #FFCC00; color: #1C1719; border-radius: 6px; font-size: 20px; font-weight: 600; text-decoration: none">Book a call</a>
 </div>
 <div style="flex: 0 0 auto; padding: 64px">
 <div data-ref="photo" style="position: relative; width: clamp(220px, 27vw, 360px)">
-<div style="position: relative; width: 100%; aspect-ratio: 1 / 1" role="img" aria-label="Фото Миши в тёмных очках, поверх нарисованы ковбойская шляпа, говорящий рот и рука с микрофоном">
+<div style="position: relative; width: 100%; aspect-ratio: 1 / 1" role="img" aria-label="Photo of Misha in dark sunglasses, with a cowboy hat, a talking mouth and a hand holding a microphone drawn on top">
 <div style="position: absolute; inset: 0; border-radius: 50%; overflow: hidden; background: #5CB8E6">
 <svg viewBox="0 0 400 400" width="100%" aria-hidden="true" fill="none" stroke-linejoin="round" stroke-linecap="round" style="display: block">
 <path d="M200 210 L-40 -60 L60 -60 Z" fill="#86D3F3"></path><path d="M200 210 L160 -60 L240 -60 Z" fill="#86D3F3"></path><path d="M200 210 L340 -60 L440 -60 Z" fill="#86D3F3"></path><path d="M200 210 L460 40 L460 130 Z" fill="#86D3F3"></path><path d="M200 210 L460 220 L460 310 Z" fill="#86D3F3"></path><path d="M200 210 L-60 40 L-60 130 Z" fill="#86D3F3"></path><path d="M200 210 L-60 220 L-60 310 Z" fill="#86D3F3"></path>
@@ -92,7 +92,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #FFFFFF;outline-offset:4p
 </div>
 
 <div data-ref="gate" style="display: none; position: absolute; inset: 0; z-index: 4; align-items: center; justify-content: center">
-<button type="button" data-click="start" style="display: flex; align-items: center; gap: 18px; min-height: 84px; padding: 0 44px; border: 6px solid #1C1110; border-radius: 10px; background: #FFCC00; color: #1C1110; font: 400 clamp(26px, 3vw, 38px) 'Dela Gothic One', 'Golos Text', sans-serif; cursor: pointer"><svg width="28" height="32" viewBox="0 0 28 32" aria-hidden="true"><path d="M2 2 L26 16 L2 30 Z" fill="#1C1110"></path></svg>Поехали</button>
+<button type="button" data-click="start" style="display: flex; align-items: center; gap: 18px; min-height: 84px; padding: 0 44px; border: 6px solid #1C1110; border-radius: 10px; background: #FFCC00; color: #1C1110; font: 400 clamp(26px, 3vw, 38px) 'Dela Gothic One', 'Golos Text', sans-serif; cursor: pointer"><svg width="28" height="32" viewBox="0 0 28 32" aria-hidden="true"><path d="M2 2 L26 16 L2 30 Z" fill="#1C1110"></path></svg>Let's go</button>
 </div>
 
 </div>
@@ -398,7 +398,7 @@ renderVals() {
 return { stage: this.stage, back: this.back, front: this.front, photo: this.photo, content: this.content, mic: this.mic, bubble: this.bubble, head: this.head, person: this.person, mouth: this.mouth, tongue: this.tongue, lips: this.lips, drawn: this.drawn, rim: this.rim,
 tail: this.state.narrow
 ? 'M150 4 C240 4 296 32 296 74 C296 116 240 144 150 144 C138 144 126 143 114 142 C126 210 146 290 178 356 C126 300 84 220 72 134 C30 124 4 102 4 74 C4 32 60 4 150 4 Z'
-: 'M150 4 C240 4 296 32 296 74 C296 100 276 118 244 130 C264 190 306 250 362 296 C284 262 220 206 190 142 C178 143 164 144 150 144 C60 144 4 116 4 74 C4 32 60 4 150 4 Z', gate: this.gate, start: this.start, sound: this.sound, soundLabel: this.state.sound ? 'Звук включён' : 'Звук выключен', toggle: this.toggle, label: this.state.done ? 'Ещё раз' : 'Пропустить' };
+: 'M150 4 C240 4 296 32 296 74 C296 100 276 118 244 130 C264 190 306 250 362 296 C284 262 220 206 190 142 C178 143 164 144 150 144 C60 144 4 116 4 74 C4 32 60 4 150 4 Z', gate: this.gate, start: this.start, sound: this.sound, soundLabel: this.state.sound ? 'Sound on' : 'Sound off', toggle: this.toggle, label: this.state.done ? 'Play again' : 'Skip' };
 }
 }
 
