@@ -115,14 +115,30 @@ for (const k of ['stage', 'back', 'front', 'photo', 'content', 'mic', 'bubble', 
 this.toggle = () => { this.wake(); this.gateOff(); return this.state.done ? this.play() : this.finish(); };
 this.start = async () => { this.wake(); this.gateOff(); await Promise.race([this.track, new Promise((ok) => setTimeout(ok, 1500))]); this.play(); };
 this.sound = () => { const sound = !this.state.sound; this.setState({ sound }); if (this.gain) this.gain.gain.value = sound ? .8 : 0; };
-this.onHide = () => { if (this.audio) document.hidden ? this.audio.suspend() : this.audio.resume(); };
+this.onHide = () => { if (this.audio) document.hidden ? this.audio.suspend() : this.audio.resume(); if (this.keep) document.hidden ? this.keep.pause() : this.keep.play().catch(() => {}); };
 }
 // browsers allow sound only after a click, so the show starts from a button
 wake() {
+this.hush();
 if (this.audio) return void this.audio.resume();
 const Ctx = window.AudioContext || window.webkitAudioContext; if (!Ctx) return;
 this.audio = new Ctx(); this.gain = this.audio.createGain(); this.gain.gain.value = this.state.sound ? .8 : 0; this.gain.connect(this.audio.destination); this.audio.resume();
-this.track = fetch(MUSIC).then((r) => r.arrayBuffer()).then((b) => this.audio.decodeAudioData(b)).then((b) => { this.buffer = b; if (this.late) this.music(); }).catch(() => {});
+// decode the track straight from its base64 text: some in-app browsers refuse to fetch a data: address
+const raw = atob(MUSIC.slice(MUSIC.indexOf(',') + 1)), bytes = new Uint8Array(raw.length); for (let i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i);
+this.track = new Promise((ok, no) => { const p = this.audio.decodeAudioData(bytes.buffer, ok, no); if (p && p.catch) p.catch(no); }).then((b) => { this.buffer = b; if (this.late) this.music(); }).catch(() => {});
+}
+// iPhone plays page sound as "ambient", which the mute switch silences; a silent looping <audio> (and the audio session
+// setting, where the browser has it) moves the page to media playback, which the switch leaves alone
+hush() {
+if (this.keep) return void this.keep.play().catch(() => {});
+try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+const n = 44100, h = new DataView(new ArrayBuffer(44));
+[[0, 0x52494646], [8, 0x57415645], [12, 0x666d7420], [36, 0x64617461]].forEach(([o, v]) => h.setUint32(o, v));
+[[4, 36 + n], [16, 16], [24, 22050], [28, 44100], [40, n]].forEach(([o, v]) => h.setUint32(o, v, true));
+[[20, 1], [22, 1], [32, 2], [34, 16]].forEach(([o, v]) => h.setUint16(o, v, true));
+const a = this.keep = new Audio(); a.loop = true; a.preload = 'auto'; a.setAttribute('playsinline', ''); a.setAttribute('x-webkit-airplay', 'deny');
+a.src = 'data:audio/wav;base64,' + btoa(String.fromCharCode(...new Uint8Array(h.buffer)) + '\0'.repeat(n));
+a.play().catch(() => {});
 }
 music() {
 if (this.voice) { this.voice.stop(); this.voice = null; }
@@ -145,7 +161,7 @@ this.ro = new ResizeObserver(() => { if (this.$stage.clientWidth === this.W && t
 this.ro.observe(this.$stage);
 this.onMq();
 }
-componentWillUnmount() { document.removeEventListener('visibilitychange', this.onHide); if (this.audio) this.audio.close(); cancelAnimationFrame(this.raf); this.ro && this.ro.disconnect(); this.mq && this.mq.removeEventListener('change', this.onMq); }
+componentWillUnmount() { document.removeEventListener('visibilitychange', this.onHide); if (this.audio) this.audio.close(); if (this.keep) this.keep.pause(); cancelAnimationFrame(this.raf); this.ro && this.ro.disconnect(); this.mq && this.mq.removeEventListener('change', this.onMq); }
 
 sprite(lit, shade) {
 const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d');
